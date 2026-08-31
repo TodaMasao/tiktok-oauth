@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>TikTok連携コード</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:-apple-system,sans-serif;background:#0b0f16;color:#eef2f8;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;margin:0;padding:24px}
+.box{background:#161e2a;border:1px solid #2a3547;border-radius:16px;padding:28px;max-width:640px;word-break:break-all}
+code{font-size:15px;color:#ffb65c}button{margin-top:16px;padding:12px 24px;border:none;border-radius:10px;background:#4da3ff;color:#000;font-weight:700;font-size:16px}
+.ok{color:#5dd39e}</style></head><body>
+<div class="box"><h2>TikTok連携コード</h2><div id="out">読み取り中…</div></div>
+<script>
+const p = new URLSearchParams(location.search);
+const code = p.get("code"), err = p.get("error");
+const out = document.getElementById("out");
+if (code) {
+  out.innerHTML = "<p>このコードをClaude Codeに貼り付けてください:</p><code id='c'></code><br><button onclick='navigator.clipboard.writeText(document.getElementById(\"c\").textContent).then(()=>this.textContent=\"コピーしました\")'>コードをコピー</button>";
+  document.getElementById("c").textContent = code;
+} else if (err) {
+  out.innerHTML = "<p>エラー: <code>" + err + "</code></p><p>" + (p.get("error_description")||"") + "</p>";
+} else {
+  out.textContent = "コードが見つかりません。認可をやり直してください。";
+}
+</script></body></html>
